@@ -16,3 +16,16 @@ Then to get a list of options with which you can run the tool, just hit
 to get a list of valid arguments to the main script 'nw_topo.py'.
 
 ##What happens behind the scenes
+
+When you hit 'nw_topo.py create', this is what happens:
+
+1) The bridge type you specified in the config file is created. This bridge acts as a virtual switch to connect the virtual machines according to the connections you have specified in the config.json file. The 
+number of bridges created is the number of connections in the config file, along with two other bridges, the management and the dummy bridges.
+
+2) Virtual NICs are connected on the host machine representing these bridges. For example vnet0 on the host might be connected to the management bridge and so on.
+
+3)The virtual machines you specified in the config file are created.
+
+3) 'Physical' NICs are created on the Virtual Machines are created and they are connected to the bridges.
+For example, eth0 on a VM might be connected to the management bridge and so on.
+
