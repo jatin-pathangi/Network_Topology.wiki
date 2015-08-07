@@ -29,3 +29,8 @@ number of bridges created is the number of connections in the config file, along
 3) 'Physical' NICs are created on the Virtual Machines are created and they are connected to the bridges.
 For example, eth0 on a VM might be connected to the management bridge and so on.
 
+When you want two VMs connected by specifying this connection in the config file, for example if you wish to connect VM1 and VM2 and call this connection conn1:
+
+1) A bridge is created with the name 'conn1' and a virtual NIC on the host connects to it, say vnetX.
+
+2)Physical NICs are created on the Virtual Machines VM1 and VM2 (let's say eth0 on both) and are connected to the bridge conn1. Now for VM1 and VM2 to communicate you need to assign IP addresses to the eth0 interfaces on both VMs. 
